@@ -1,0 +1,129 @@
+.career-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #f0f2f5, #ffffff);
+    min-height: 100vh;
+  }
+  
+  .career-box {
+    background: #f5fafc;
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 60px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    max-width: 600px;
+    width: 100%;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .career-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #212529;
+    text-align: center;
+  }
+  
+  .career-subtitle {
+    font-size: 18px;
+    color: #6c757d;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .career-form .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .career-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #343a40;
+  }
+  
+  .career-form input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #ced4da;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  
+  .career-form input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    outline: none;
+  }
+  
+  .error {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 4px;
+    display: block;
+  }
+  
+  .form-next {
+    text-align: right;
+    margin-top: 20px;
+  }
+  
+  .form-next a {
+    background: #007bff;
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s;
+  }
+  
+  .form-next a:hover {
+    background: #0056b3;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    transition: width 0.3s ease;
+  }
+  
+  .success-message {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #28a745;
+    margin-top: 30px;
+  }
+  
+  @media (max-width: 600px) {
+    .career-box {
+      padding: 30px 20px;
+    }
+  
+    .career-title {
+      font-size: 28px;
+    }
+  
+    .career-subtitle {
+      font-size: 16px;
+    }
+  }
+  

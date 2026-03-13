@@ -1,0 +1,419 @@
+/* ===========================
+   FONT IMPORT
+=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background: #f3f9fd;
+  color: #424242;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes imageZoomFade {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===========================
+   WHO WE ARE SECTION
+=========================== */
+.who-we-are-container {
+  padding: 100px 40px;
+  background: linear-gradient(135deg, #f3f9fd, #cbe6ff);
+  min-height: 100vh;
+  text-align: center;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.who-we-are-container h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #0d47a1;
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.who-we-are-container h1::after {
+  content: '';
+  width: 120px;
+  height: 4px;
+  background-color: #ff6f00;
+  display: block;
+  margin: 12px auto 0;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.who-we-are-container h1:hover::after {
+  width: 160px;
+}
+
+.family-tagline {
+  font-style: italic;
+  font-size: 1.4rem;
+  color: #0d47a1;
+  margin-top: 5px;
+  animation: fadeInSlideUp 1s ease forwards;
+}
+
+/* ===========================
+   FAMILY GRID
+=========================== */
+.family-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 70px;
+}
+
+.family-card {
+  position: relative;
+  width: 300px;
+  background-color: #eaf1f2;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding-top: 70px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.family-card:hover {
+  transform: translateY(-10px);
+}
+
+.image-container {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #fff;
+  background: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.card-content h3 {
+  margin-top: 80px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.card-content .role {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+/* ===========================
+   MODAL OVERLAY
+=========================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  z-index: 1000;
+  animation: fadeInSlideUp 0.4s ease;
+  overflow-y: auto;
+}
+
+/* ===========================
+   MODAL CONTENT
+=========================== */
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  max-width: 1200px !important; /* Increased width */
+  width: 100%;
+  max-height: 90vh !important;  /* Increased height */
+  overflow-y: auto;
+  padding: 30px;
+  position: relative;
+  animation: fadeInUp 0.4s ease-out forwards;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  margin-top: auto;
+}
+
+
+
+/* ===========================
+   MODAL BODY
+=========================== */
+.modal-body {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.modal-left {
+  flex: 2;
+  min-width: 250px;
+  text-align: left;
+}
+
+.modal-left h2 {
+  color: #0d47a1;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  padding-top: 20px;
+}
+
+.modal-left p {
+  font-size: 1rem;
+  color: #333;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.modal-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+}
+
+.modal-right img {
+  max-width: 77%;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  animation: imageZoomFade 0.6s ease-in forwards;
+  padding-top: 40px;
+}
+
+/* ===========================
+   CLOSE BUTTON
+=========================== */
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.close-button:hover {
+  color: #d39a9a;
+}
+
+
+.link-align-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+
+.next {
+  display: inline-block;
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+  padding: 4px 6px;
+}
+
+.next:hover {
+  color: #0056b3;
+  border-bottom: 2px solid #0056b3;
+  background-color: rgba(255, 111, 0, 0.05);
+  border-radius: 6px;
+}
+
+
+
+/* ===========================
+   RESPONSIVE DESIGN
+=========================== */
+@media (max-width: 992px) {
+  .modal-content {
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+  }
+
+  .modal-left h2 {
+    font-size: 1.75rem;
+    padding-top: 50px;
+  }
+
+  .modal-left p {
+    font-size: 0.95rem;
+  }
+
+  .who-we-are-container h1 {
+    font-size: 2.5rem;
+    margin-top: 40px;
+  }
+
+  .card-content .role {
+    padding-top: 100px;
+  }
+
+  .card-content h3 {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-body {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-left,
+  .modal-right {
+    width: 100%;
+    text-align: center;
+  }
+
+  .modal-right img {
+    max-width: 220px;
+  }
+
+  .modal-content {
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+  }
+
+  .modal-left h2 {
+    font-size: 1.5rem;
+    padding-top: 50px;
+  }
+
+  .family-card {
+    width: 90%;
+  }
+
+  .image-container {
+    width: 160px;
+    height: 160px;
+    top: -40px;
+  }
+
+  .card-content h3 {
+    margin-top: 20px;
+    font-size: 1.1rem;
+  }
+
+  .who-we-are-container h1 {
+    font-size: 2.2rem;
+    margin-top: 40px;
+  }
+
+  .card-content .role {
+    padding-top: 40px;
+  }
+
+  .family-tagline {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .who-we-are-container h1 {
+    font-size: 1.8rem;
+    margin-top: 40px;
+  }
+
+  .family-tagline {
+    font-size: 1.05rem;
+  }
+
+  .modal-left h2 {
+    font-size: 1.25rem;
+    padding-top: 50px;
+  }
+
+  .image-container {
+    width: 110px;
+    height: 110px;
+    top: -30px;
+  }
+
+  .modal-content {
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+  }
+
+  .card-content h3 {
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+
+  .modal-left p {
+    font-size: 0.9rem;
+  }
+
+  .card-content .role {
+    padding-top: 20px;
+  }
+
+  .modal-right img {
+    max-width: 160px;
+  }
+}

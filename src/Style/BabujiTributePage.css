@@ -1,0 +1,212 @@
+/* Root Settings */
+:root {
+  --primary: #2c7fb8;
+  --bg-light: #f5f9fc;
+  --bg-white: #ffffff;
+  --text-dark: #2c3e50;
+  --text-gray: #555;
+  --shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  --transition: all 0.4s ease-in-out;
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.7;
+  scroll-behavior: smooth;
+}
+
+/* Wrapper for space below header */
+.tribute-wrapper {
+  padding-top: 100px;
+}
+
+/* Container */
+.tribute-container {
+  max-width: 1140px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* Header */
+.tribute-header {
+  background: linear-gradient(135deg, #dbeffd, #f4f9fe);
+  text-align: center;
+  padding: 60px 20px 40px;
+  border-radius: 12px;
+  animation: fadeIn 1s ease-in-out;
+  box-shadow: var(--shadow);
+  margin-bottom: 30px;
+  margin-top: 0px;
+}
+
+.tribute-header h1 {
+  font-size: 2.8rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.tribute-header p {
+  font-size: 1.15rem;
+  color: var(--text-gray);
+  margin-bottom: 10px;
+}
+
+.tribute-header blockquote {
+  font-style: italic;
+  color: #888;
+  font-size: 1rem;
+  margin-top: 20px;
+}
+
+/* Section Cards */
+.tribute-section {
+  background-color: var(--bg-white);
+  border-left: 5px solid var(--primary);
+  padding: 30px 25px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  animation: slideUpFade 0.6s ease-in-out;
+  transition: var(--transition);
+}
+
+.tribute-section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.tribute-section h2 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.tribute-section p,
+.tribute-section ul {
+  font-size: 1rem;
+  color: var(--text-gray);
+}
+
+.tribute-section ul {
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+/* Footer */
+.tribute-footer {
+  background-color: #e8f1f7;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 60px;
+  border-radius: 8px;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.tribute-footer h3 {
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.tribute-footer p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .tribute-header h1 {
+    font-size: 2.3rem;
+  }
+
+  .tribute-container {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tribute-header h1 {
+    font-size: 2rem;
+  }
+
+  .tribute-header p,
+  .tribute-section p {
+    font-size: 0.95rem;
+  }
+
+  .tribute-section h2 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .tribute-container {
+    padding: 20px 15px;
+  }
+
+  .tribute-header {
+    padding: 40px 15px;
+  }
+}
+
+
+
+
+
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+.pdf-download {
+  display: inline-block;
+  background-color: var(--primary);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: 15px;
+  transition: var(--transition);
+}
+
+.pdf-download:hover {
+  background-color: #226b9b;
+  transform: translateY(-2px);
+}

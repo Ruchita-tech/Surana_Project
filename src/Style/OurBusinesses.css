@@ -1,0 +1,142 @@
+/* Section container */
+.business-section {
+  background-color: #f3f4f6; /* Subtle background for better contrast */
+  padding: 4rem 1rem;
+  transition: background-color 0.3s ease;
+  padding-top: 110px;
+}
+
+.business-section:hover {
+  background-color: #e5e7eb;
+}
+
+/* Headings */
+.business-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-align: center;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.business-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #374151;
+  margin-bottom: 2rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+
+/* Grid layout */
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Force 4 columns on larger screens */
+  gap: 1.5rem;
+  padding: 0 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+/* Product card */
+.business-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.business-card.visible {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.business-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  background-color: #f0f1f4;
+}
+
+/* Image styling */
+.business-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.business-card:hover img {
+  transform: scale(1.05);
+  filter: brightness(0.9);
+}
+
+/* Label overlay */
+.business-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  text-align: center;
+  text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s ease;
+}
+
+.business-card:hover .business-label {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .business-title {
+    font-size: 2rem;
+  }
+  .business-grid {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .business-title {
+    font-size: 1.8rem;
+  }
+   .business-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .business-title {
+    font-size: 1.6rem;
+  }
+  .business-grid {
+    grid-template-columns: 1fr;
+  }
+}
